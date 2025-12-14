@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUP MSC Photo Booth</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="camera-section">
+        <div class="header-overlay">
+            <div class="logo-area">
+                <i class="fa-brands fa-microsoft"></i>
+            </div>
+            <div class="title-area">
+                <h1>PUP Microsoft Student Community</h1>
+                <p>Photo Booth Experience</p>
+            </div>
+        </div>
+
+        <div class="video-container">
+            <video id="camera-feed" autoplay playsinline muted></video>
+            <canvas id="capture-canvas" style="display:none;"></canvas>
+            
+            <div id="flash"></div>
+
+            <div id="countdown-display">3</div>
+
+            <div id="start-overlay">
+                <div class="start-content">
+                    <h2>Ready?</h2>
+                    <button id="btn-start" onclick="startAutomatedSession()">Start Photo Session</button>
+                </div>
+            </div>
+        </div>
+        </div>
+
+    <div class="sidebar">
+        
+        <div class="sidebar-header">
+            <h3>Your Photo Strip</h3>
+            <p>System will take 3 photos automatically.</p>
+        </div>
+
+        <div class="photo-strip-container">
+            
+            <div class="branded-strip">
+                
+                <img src="frame.png" class="frame-overlay" alt="Frame Design">
+
+                <div class="photos-layer">
+                    <div class="photo-slot" id="slot-1"></div>
+                    <div class="photo-slot" id="slot-2"></div>
+                    <div class="photo-slot" id="slot-3"></div>
+                </div>
+                
+            </div>
+
+        </div>
+
+        <div class="sidebar-actions">
+            <button class="btn-secondary" onclick="location.reload()">Reset / New Session</button>
+            
+            <div class="email-section">
+                <label for="email">Send photo strip to your email</label>
+                <input type="email" id="email" placeholder="your.email@example.com">
+                <button class="btn-primary" onclick="alert('Sent to email!')">
+                    Send to Email <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
